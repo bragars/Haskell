@@ -1,0 +1,5 @@
+let  x = 2, 
+     y = x * 2, 
+     z = let x = 1 in x*10,
+     x = 3 
+   in (x+5) * y + z 

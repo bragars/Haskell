@@ -1,0 +1,5 @@
+{
+  w = "hello";
+  v = "world";
+  a = w ++ v;
+}

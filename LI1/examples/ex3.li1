@@ -1,0 +1,9 @@
+{
+  x = 1;
+  soma = 0;
+  c = 5;
+  while (c) {
+    soma = soma + c;
+    c = c - 1;
+  }
+}

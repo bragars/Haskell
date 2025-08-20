@@ -1,0 +1,18 @@
+Prog.   Program ::= Stm;
+SAss.   Stm     ::= Ident "=" Exp ";" ;
+SBlock. Stm     ::= "{" [Stm] "}" ;
+SWhile. Stm     ::= "while" "(" Exp ")" Stm ;
+terminator Stm "" ;
+ELet. Exp  ::= "let" [Def] "in" Exp ;
+EAdd. Exp  ::= Exp  "+" Exp1 ;
+ESub. Exp  ::= Exp  "-" Exp1 ;
+EMul. Exp1 ::= Exp1 "*" Exp2 ;
+EDiv. Exp1 ::= Exp1 "/" Exp2 ;
+EInt. Exp2 ::= Integer ;
+EVar. Exp2 ::= Ident ;
+  
+Def.  Def ::=  Ident "=" Exp ;
+
+separator  Def "," ;
+coercions Exp 2 ;
+

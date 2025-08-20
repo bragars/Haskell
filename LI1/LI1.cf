@@ -1,0 +1,32 @@
+Prog. Program  ::= Stm ;
+Fun. Function  ::= Ident "(" [Ident] ")" "{" [Stm] "}" ;
+
+comment "//" ;
+comment "/*" "*/" ;
+terminator Stm "" ;
+separator Ident "," ;
+separator Exp "," ;
+
+SAss.    Stm ::= Ident "=" Exp ";" ;
+SBlock.  Stm ::= "{" [Stm] "}" ;
+SWhile.  Stm ::= "while" "(" Exp ")" Stm ;
+SReturn. Stm ::= "return" Exp ";" ;
+SIf.     Stm ::= "if" "(" Exp ")" "then" Stm "else" Stm;
+
+EOr.  Exp1 ::= Exp1 "||" Exp2 ;
+EAnd. Exp2 ::= Exp2 "&&" Exp3 ;
+ENot. Exp3 ::= "!" Exp3 ;
+ECon. Exp4  ::= Exp4  "++" Exp5 ;
+EAdd. Exp1  ::= Exp1  "+" Exp2 ;
+ESub. Exp1  ::= Exp1  "-" Exp2 ;
+EMul. Exp2  ::= Exp2 "*" Exp3 ;
+EDiv. Exp2  ::= Exp2 "/" Exp3 ;
+Call. Exp6  ::= Ident "(" [Exp] ")" ;
+EInt. Exp3  ::= Integer ;
+EVar. Exp3  ::= Ident ;
+EStr.   Exp7 ::= String ;
+ETrue.  Exp7 ::= "true" ;
+EFalse. Exp7 ::= "false" ;
+  
+coercions Exp 3 ;
+
